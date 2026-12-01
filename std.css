@@ -1,0 +1,12 @@
+/* ========== SAVE THE DATE (usa as cores e fontes do motor.css) ========== */
+#hero .conta{width:100%;max-width:420px;margin:1.6rem auto 0}
+#hero .un{border-color:#ffffff55;background:#ffffff12;backdrop-filter:blur(6px)}
+#hero .un b{color:#fff}
+#hero .un small{opacity:.85}
+
+.conta,.msg{opacity:0}
+.msg{font:italic 400 1.25rem var(--display);margin-top:1.4rem}
+body.aberto .conta{animation:surge 1.4s 2.6s forwards}
+body.aberto .msg{animation:surge 1.4s 3.1s forwards}
+
+@media (prefers-reduced-motion:reduce){.conta,.msg{opacity:1;transform:none}}
