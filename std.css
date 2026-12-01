@@ -9,4 +9,13 @@
 body.aberto .conta{animation:surge 1.4s 2.6s forwards}
 body.aberto .msg{animation:surge 1.4s 3.1s forwards}
 
-@media (prefers-reduced-motion:reduce){.conta,.msg{opacity:1;transform:none}}
+
+
+/* botões do calendário e folga no ecrã (sem seta para rolar) */
+#hero{height:auto;min-height:max(100svh,620px);padding-top:9svh;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+.msg{margin-top:1rem}
+.cal-btns{margin-top:1.2rem;opacity:0}
+#hero .mapa{color:#fff}
+body.aberto .cal-btns{animation:surge 1.4s 3.6s forwards}
+
+@media (prefers-reduced-motion:reduce){.conta,.msg,.cal-btns{opacity:1;transform:none}}

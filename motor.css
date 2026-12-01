@@ -159,3 +159,7 @@ body.aberto .l:nth-child(2)>span{animation-delay:.9s}body.aberto .l:nth-child(3)
 .gp{display:grid;gap:1rem}
 .sugs{display:flex;flex-wrap:wrap;gap:.5rem}
 .sug{padding:.45rem .9rem;border:1px solid color-mix(in srgb,var(--acento) 35%,transparent);border-radius:999px;background:none;color:var(--pag-txt);font:300 .9rem var(--sans)}
+
+/* ========== CALENDÁRIO ========== */
+.cal-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin-top:1.8rem}
+.cal-btns .mapa{margin-top:0}

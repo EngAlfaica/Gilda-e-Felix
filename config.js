@@ -21,7 +21,7 @@ const CONFIG = {
   capa: {
     pre: "Vamos casar",
     titulo: ["Gilda", "Félix"],
-    cidade: "Maputo, Moçambique",
+    cidade: "Inhassoro, Moçambique",
     fotos: ["fotos/1.jpg", "fotos/2.jpg"]     // passam devagar, em ecrã inteiro
   },
 

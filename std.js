@@ -11,6 +11,15 @@ const S = Object.assign({ pre: "Guarde a data", msg: "O convite oficial segue em
 document.documentElement.dataset.tema = C.tema || "terracota";
 document.title = `Save the Date · ${cap.titulo[0]} & ${cap.titulo[1]}`;
 
+/* ---------- CALENDÁRIO: Google Agenda e ficheiro .ics ---------- */
+const z = d => d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + "T" + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + "00Z";
+const fimEvento = new Date(+T + 6 * 36e5);   // dura 6 horas
+const onde = C.local ? [C.local.nome, C.local.morada].filter(Boolean).join(", ") : "";
+const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(C.agenda) + "&dates=" + z(T) + "/" + z(fimEvento) + "&location=" + encodeURIComponent(onde);
+const esc = t => String(t).replace(/([,;])/g, "\\$1");
+const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Convite//PT", "BEGIN:VEVENT", "UID:" + z(T) + "@convite", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(T), "DTEND:" + z(fimEvento), "SUMMARY:" + esc(C.agenda), "LOCATION:" + esc(onde), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+const botoesCal = `<div class="cal-btns"><a class="mapa" href="${e(gcal)}" target="_blank" rel="noopener">Google Agenda</a><a class="mapa" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="casamento.ics">Outros calendários</a></div>`;
+
 /* ---------- MONTAGEM DA PÁGINA ---------- */
 const l = t => `<span class="l"><span>${e(t)}</span></span>`;
 const unidades = [["dias", "dias"], ["horas", "horas"], ["min", "minutos"], ["seg", "segundos"]];
@@ -24,6 +33,7 @@ $("#app").innerHTML = `<header id="hero">
     <p class="cid">${e(cap.cidade)}</p>
     <div class="conta">${unidades.map(u => `<div class="un"><b data-u="${u[0]}">00</b><small>${u[1]}</small></div>`).join("")}</div>
     <p class="msg">${e(S.msg)}</p>
+    ${botoesCal}
   </div>
 </div></header>`;
 

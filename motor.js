@@ -18,6 +18,15 @@ const faixa = inverso => {
 };
 if (MV.fundo) h += `<div id="fundo" aria-hidden="true">${cap.fotos.map(f => `<img src="${e(f)}" alt="">`).join("")}</div>`;
 
+/* ---------- CALENDÁRIO: Google Agenda e ficheiro .ics ---------- */
+const z = d => d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + "T" + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + "00Z";
+const fimEvento = new Date(+T + 6 * 36e5);   // dura 6 horas
+const onde = C.local ? [C.local.nome, C.local.morada].filter(Boolean).join(", ") : "";
+const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(C.agenda) + "&dates=" + z(T) + "/" + z(fimEvento) + "&location=" + encodeURIComponent(onde);
+const esc = t => String(t).replace(/([,;])/g, "\\$1");
+const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Convite//PT", "BEGIN:VEVENT", "UID:" + z(T) + "@convite", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(T), "DTEND:" + z(fimEvento), "SUMMARY:" + esc(C.agenda), "LOCATION:" + esc(onde), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+const botoesCal = `<div class="cal-btns"><a class="mapa" href="${e(gcal)}" target="_blank" rel="noopener">Google Agenda</a><a class="mapa" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="casamento.ics">Outros calendários</a></div>`;
+
 /* ---------- ABERTURA: SEGURE PARA REVELAR ---------- */
 const conv = new URLSearchParams(location.search).get("convidado");
 h += `<div id="abertura"><img src="${e(cap.fotos[0])}" alt="">
@@ -54,7 +63,7 @@ ${H.capitulos.map((c, i) => `<article class="cap" data-r><div class="foto"><img 
 /* ---------- PASSO 5: CONTAGEM DECRESCENTE ---------- */
 const unidades = [["dias", "dias"], ["horas", "horas"], ["min", "minutos"], ["seg", "segundos"]];
 h += sec("contagem", `<div class="orn"><i></i></div><h2 class="tit">Faltam</h2>
-<div class="conta">${unidades.map(u => `<div class="un"><b data-u="${u[0]}">00</b><small>${u[1]}</small></div>`).join("")}</div>`);
+<div class="conta">${unidades.map(u => `<div class="un"><b data-u="${u[0]}">00</b><small>${u[1]}</small></div>`).join("")}</div>${botoesCal}`);
 
 /* ---------- PASSO 5: PROGRAMA DO DIA ---------- */
 const P = C.programa;
@@ -158,9 +167,11 @@ ab.addEventListener("pointerdown", comeca);
 addEventListener("pointerup", larga); addEventListener("pointercancel", larga);
 ab.addEventListener("contextmenu", ev => ev.preventDefault());
 ab.addEventListener("dblclick", () => { if (!feito) { p = 1; aplica(); abre(); } });
+let ultToque = 0;   // dois toques rápidos também abrem (para quem não percebe que tem de segurar)
+ab.addEventListener("pointerup", () => { const n = Date.now(); if (!feito && n - ultToque < 400) { p = 1; aplica(); abre(); } ultToque = n; });
 addEventListener("keydown", ev => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat && !feito) { ev.preventDefault(); comeca(); } });
 addEventListener("keyup", ev => { if (ev.key === " " || ev.key === "Enter") larga(); });
-setTimeout(() => $(".ab-dica", ab) && $(".ab-dica", ab).classList.add("vis"), 3500);
+setTimeout(() => $(".ab-dica", ab) && $(".ab-dica", ab).classList.add("vis"), 2500);
 
 /* ---------- FOTOS DA CAPA: passam devagar + efeito de profundidade ao rolar ---------- */
 const imgs = $$(".hero-bg img"); let k = 0; imgs[0].classList.add("on");
@@ -212,6 +223,7 @@ $$(".wa", form).forEach(b => b.onclick = () => {
   const sim = vai(), msg = $("#r-msg").value.trim();
   const t = `Olá ${cap.titulo[0]} e ${cap.titulo[1]}! ${sim ? "Confirmo a minha presença" : "Infelizmente não poderei comparecer"} no ${C.rsvp.evento}.\n\nNome: ${nome}` + (sim ? `\nPessoas: ${$("#r-n").value}` : "") + (msg ? `\nMensagem: ${msg}` : "") + (sim ? linhaPresente() : "");
   window.open("https://wa.me/" + b.dataset.num + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+  aviso.textContent = `Toque em «Enviar» no WhatsApp para concluir. Obrigado, ${nome.split(" ")[0]}!`;
 });
 
 /* ---------- PASSO 7B: copiar o número do M-Pesa ---------- */
