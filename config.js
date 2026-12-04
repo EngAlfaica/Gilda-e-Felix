@@ -2,10 +2,10 @@
 const CONFIG = {
   tema: "creme",                     // "terracota" | "creme" | "verde"
   musica: "musica.mp3",                  // "gerada" = melodia romântica criada no navegador | "musica.mp3" = o seu ficheiro | "" = sem música
-  whatsapp: "258879610273",          // 1.º número que recebe as confirmações: a noiva (com 258)
-  whatsappNome: "Gilda",             // nome de quem tem o 1.º número. Vazio = botão genérico
-  whatsapp2: "258846740311",         // 2.º número: o noivo (com 258). Vazio = só aparece o 1.º botão
-  whatsapp2Nome: "Félix",            // nome de quem tem o 2.º número
+  whatsapp: "258870236227",          // 1.º número que recebe as confirmações: a noiva (com 258)
+  whatsappNome: "Gloria",             // nome de quem tem o 1.º número. Vazio = botão genérico
+  whatsapp2: "258844151635",         // 2.º número: o noivo (com 258). Vazio = só aparece o 1.º botão
+  whatsapp2Nome: "Sergio",            // nome de quem tem o 2.º número
   agenda: "Casamento Gilda & Félix",
   dataHora: "2026-12-25T14:00:00+02:00",
   movimento: { fundo: true, faixas: true },   // fundo = fotos fixas que trocam ao rolar | faixas = fotos em loop entre as secções (false = desliga)
@@ -53,8 +53,8 @@ const CONFIG = {
   programa: {
     titulo: "O grande dia",
     itens: [
+      { hora: "09:00", titulo: "Registro Civil" },
       { hora: "10:00", titulo: "Igreja" },
-      { hora: "11:30", titulo: "Fotos" },
       { hora: "14:30", titulo: "Salão" }
     ]
   },
